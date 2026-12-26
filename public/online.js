@@ -92,7 +92,7 @@ lobby:()=>`<div class="play" style="--page:#ffd02e"><div class="in">
 ${R.host?`<div class="set"><h3>แต่ละคนตอบเรื่องตัวเองกี่ครั้ง</h3><div class="row">${[1,2,3].map(k=>`<button data-do="ocfg" data-k="rounds,${k}" aria-pressed="${R.rounds==k}">${k} ครั้ง</button>`).join('')}</div>
 <h3>เวลาทายต่อข้อ</h3><div class="row">${[[30,'30 วินาที'],[60,'1 นาที'],[120,'2 นาที'],[0,'ไม่จับเวลา']].map(([k,t])=>`<button data-do="ocfg" data-k="time,${k}" aria-pressed="${R.time==k}">${t}</button>`).join('')}</div>
 <h3>เครื่องที่เข้ามาจากลิงก์</h3><div class="row">${[[0,'เครื่องละ 1 คน'],[1,'หลายคนต่อเครื่อง']].map(([k,t])=>`<button data-do="ocfg" data-k="multi,${k}" aria-pressed="${+R.multi==k}">${t}</button>`).join('')}</div>
-<h3>แนวคำถาม</h3><div class="row">${modeCats(R.m).map(c=>`<button data-do="ocat" data-k="${c[0]}" aria-pressed="${R.cats.includes(c[0])}">${c[1]}</button>`).join('')}<button data-do="ocat" data-k="*" style="flex-basis:100%">${R.cats.length==modeCats(R.m).length?'ล้างทั้งหมด แล้วเลือกเอง':'เลือกทุกแนว'}</button></div></div>
+${catPick(R.m,R.cats,'ogrp','ocat')}</div>
 `:''}</div>${dock(R.host?`<button class="go" data-do="ostart" ${R.players.length<2||!R.cats.length?'disabled':''}>${R.players.length<2?'รออีกอย่างน้อย 1 คน':!R.cats.length?'เลือกแนวคำถามก่อน':`เริ่มเล่น ${R.players.length*R.rounds} ตา`}</button>`:`<p class="hint">รอ ${esc(R.players.find(p=>p.h)?.name||'หัวหน้าห้อง')} กดเริ่มเกม</p>`,BACK.replace('data-do="menu"','data-do="oleave"').replace('กลับหน้าแรก','ออกจากห้อง'))}</div>`,
 ask:()=>{const s=R.s,m=myIdx();
   if(!pl(s).me)return `<div class="play" style="--page:${oc(s)}"><div class="in">${obar()}<div class="wait"><div class="spot">${face(pl(s).a,'a','think')}</div><h2>รอ ${pn(s)} แอบตอบ</h2><p>เดี๋ยวได้ทายพร้อมกันทุกคน</p>${clock()}</div>${emos()}</div>${waitDock('ข้ามตานี้')}</div>`;
@@ -143,7 +143,7 @@ oedit:()=>{const m=R.players.filter(p=>p.me);mine=m.map(p=>({name:p.name,a:p.a})
 oshare:async()=>{const t={title:'รู้ใจกันแค่ไหน',text:`มาเล่นรู้ใจกันแค่ไหน เลขห้อง ${R.code}`,url:xlink()};if(navigator.share){navigator.share(t).catch(()=>{});return}try{await navigator.clipboard.writeText(link());tell('คัดลอกลิงก์แล้ว')}catch(e){tell(link())}},
 okick:k=>act('kick',{id:+k}),
 ocfg:v=>{const [k,x]=v.split(',');act('cfg',{[k]:+x})},
-ocat:k=>act('cfg',{cats:k=='*'?(R.cats.length==modeCats(R.m).length?[]:modeCats(R.m).map(c=>c[0])):R.cats.includes(k)?R.cats.filter(c=>c!=k):[...R.cats,k]}),
+ocat:k=>act('cfg',{cats:R.cats.includes(k)?R.cats.filter(c=>c!=k):[...R.cats,k]}),ogrp:k=>act('cfg',{cats:flip(R.m,R.cats,+k)}),
 ostart:()=>act('start'),
 omode:k=>act('cfg',{m:k}),
 ocover:k=>{okd[`${R.t}${R.phase=='ask'?'a':'g'}${k}`]=1;opk=null;paintRoom();scrollTo(0,0)},

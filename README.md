@@ -12,5 +12,5 @@
 - ถ้าถอด Redis ออก ระบบจะกลับไปใช้ Runtime Cache ซึ่งห้องอาจหายได้
 
 ## โครงสร้าง
-- `public/` หน้าเกม (`q1.js`, `q2.js`, `q3.js` คำถาม / `app.js` เครื่องเดียว / `online.js` หลายเครื่อง / `style.css` หน้าตา)
+- `public/` หน้าเกม (`q1.js`, `q2.js`, `q3.js`, `q4.js` คำถาม / `app.js` เครื่องเดียว / `online.js` หลายเครื่อง / `style.css` หน้าตา)
 - `api/room.js` ทางเข้าของห้อง, `lib/room.js` กติกา, `lib/store.js` ที่เก็บข้อมูล
