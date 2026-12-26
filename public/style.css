@@ -125,3 +125,7 @@ a.btn{display:grid;place-items:center;text-decoration:none}
 .logo{font-size:clamp(38px,11.6vw,72px)}.menu .logo{max-width:100%}
 /* เลือกวง */
 .mode3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 10px}.mode3 button{padding:5px 2px 7px;font-size:17px;border-radius:22px}.mode3 span{display:flex;justify-content:center}.mode3 svg{width:42px}.mode3 svg+svg{margin-left:-8px}.mode3 button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:#fff;box-shadow:0 5px 0 #3a1a5e55}
+.get{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:14px;background:var(--soft)}.get svg{width:24px;height:24px;flex:none}
+.steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}.steps li{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:18px;padding:10px 12px;font-weight:600}.steps svg{width:44px;height:44px;flex:none;padding:9px;border-radius:14px;background:#fff;color:var(--go)}
+.ask #ih{margin-top:0}.ask .row a.go{color:#fff;flex:1}
+.ask .row.col{flex-direction:column}.ask .row.col>*{flex:none;width:100%}
